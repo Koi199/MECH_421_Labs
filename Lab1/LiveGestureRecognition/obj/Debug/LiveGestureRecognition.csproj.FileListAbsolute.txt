@@ -9,3 +9,14 @@ C:\Users\kylea\Repos\MECH_421_Labs\Lab1\LiveGestureRecognition\obj\Debug\LiveGes
 C:\Users\kylea\Repos\MECH_421_Labs\Lab1\LiveGestureRecognition\obj\Debug\ParsingDataFromMSP430.exe
 C:\Users\kylea\Repos\MECH_421_Labs\Lab1\LiveGestureRecognition\obj\Debug\ParsingDataFromMSP430.pdb
 C:\Users\kylea\Repos\MECH_421_Labs\Lab1\LiveGestureRecognition\obj\Debug\ParsingDataFromMSP430.exe.config
+C:\Repos\MECH_421_Labs\Lab1\LiveGestureRecognition\bin\Debug\ParsingDataFromMSP430.exe.config
+C:\Repos\MECH_421_Labs\Lab1\LiveGestureRecognition\bin\Debug\ParsingDataFromMSP430.exe
+C:\Repos\MECH_421_Labs\Lab1\LiveGestureRecognition\bin\Debug\ParsingDataFromMSP430.pdb
+C:\Repos\MECH_421_Labs\Lab1\LiveGestureRecognition\obj\Debug\LiveGestureRecognition.csproj.AssemblyReference.cache
+C:\Repos\MECH_421_Labs\Lab1\LiveGestureRecognition\obj\Debug\ParsingDataFromMSP430.exe.config
+C:\Repos\MECH_421_Labs\Lab1\LiveGestureRecognition\obj\Debug\ParsingDataFromMSP430.Properties.Resources.resources
+C:\Repos\MECH_421_Labs\Lab1\LiveGestureRecognition\obj\Debug\LiveGestureRecognition.csproj.GenerateResource.cache
+C:\Repos\MECH_421_Labs\Lab1\LiveGestureRecognition\obj\Debug\LiveGestureRecognition.csproj.CoreCompileInputs.cache
+C:\Repos\MECH_421_Labs\Lab1\LiveGestureRecognition\obj\Debug\ParsingDataFromMSP430.exe
+C:\Repos\MECH_421_Labs\Lab1\LiveGestureRecognition\obj\Debug\ParsingDataFromMSP430.pdb
+C:\Repos\MECH_421_Labs\Lab1\LiveGestureRecognition\obj\Debug\LiveGestureRecognition.Form1.resources

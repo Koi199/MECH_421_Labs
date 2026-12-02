@@ -1,0 +1,32 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Audio Cue Lights",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "Audio Cue Lights",
+                "resourceId": "/Audio Cue Lights"
+            }
+        },
+        {
+            "name": "Exercise 8 - ADC Audio",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "Exercise 8 - ADC Audio",
+                "resourceId": "/Exercise 8 - ADC Audio"
+            }
+        },
+        {
+            "name": "Exercise 0",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "Exercise 0",
+                "resourceId": "/Exercise 0"
+            }
+        }
+    ]
+}

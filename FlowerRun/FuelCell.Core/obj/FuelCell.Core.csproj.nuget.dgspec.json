@@ -1,24 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\kylea\\Repos\\MECH_421_Labs\\FuelCell\\FuelCell.Core\\FuelCell.Core.csproj": {}
+    "C:\\Repos\\MECH_421_Labs\\FlowerRun\\FuelCell.Core\\FuelCell.Core.csproj": {}
   },
   "projects": {
-    "C:\\Users\\kylea\\Repos\\MECH_421_Labs\\FuelCell\\FuelCell.Core\\FuelCell.Core.csproj": {
+    "C:\\Repos\\MECH_421_Labs\\FlowerRun\\FuelCell.Core\\FuelCell.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\kylea\\Repos\\MECH_421_Labs\\FuelCell\\FuelCell.Core\\FuelCell.Core.csproj",
+        "projectUniqueName": "C:\\Repos\\MECH_421_Labs\\FlowerRun\\FuelCell.Core\\FuelCell.Core.csproj",
         "projectName": "FuelCell.Core",
-        "projectPath": "C:\\Users\\kylea\\Repos\\MECH_421_Labs\\FuelCell\\FuelCell.Core\\FuelCell.Core.csproj",
-        "packagesPath": "C:\\Users\\kylea\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\kylea\\Repos\\MECH_421_Labs\\FuelCell\\FuelCell.Core\\obj\\",
+        "projectPath": "C:\\Repos\\MECH_421_Labs\\FlowerRun\\FuelCell.Core\\FuelCell.Core.csproj",
+        "packagesPath": "C:\\Users\\Lenovo\\.nuget\\packages\\",
+        "outputPath": "C:\\Repos\\MECH_421_Labs\\FlowerRun\\FuelCell.Core\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\kylea\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Users\\Lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -80,7 +76,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

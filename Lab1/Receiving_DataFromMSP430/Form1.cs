@@ -88,7 +88,7 @@ namespace Receiving_DataFromMSP430
                     byte[] TxByte = Encoding.Unicode.GetBytes(transmit);
 
                     serialPort_MSP430.Open();
-                    //serialPort_MSP430.Write(TxByte, 0, 1);
+                    serialPort_MSP430.Write(TxByte, 0, 1);
 
                     buttonConnectSerial.Text = "Disconnect Serial";
                     comboBoxCOMPorts.Enabled = false; // Disable port selection while connected
@@ -99,7 +99,7 @@ namespace Receiving_DataFromMSP430
                     // Disconnect from serial port
                     string transmit = "z";
                     byte[] TxByte = Encoding.Unicode.GetBytes(transmit);
-                    //serialPort_MSP430.Write(TxByte, 0, 1);
+                    serialPort_MSP430.Write(TxByte, 0, 1);
                     serialPort_MSP430.Close();
 
                     buttonConnectSerial.Text = "Connect Serial";
@@ -150,7 +150,7 @@ namespace Receiving_DataFromMSP430
                 {
                     string transmit_close = "z"; // or "Z", both will work 
                     byte[] TxByte = Encoding.Unicode.GetBytes(transmit_close);
-                    //serialPort_MSP430.Write(TxByte, 0, 1);
+                    serialPort_MSP430.Write(TxByte, 0, 1);
                     serialPort_MSP430.Close();
 
                 }

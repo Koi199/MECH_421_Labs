@@ -6011,24 +6011,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\kylea\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "C:\\Users\\Lenovo\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\kylea\\Repos\\MECH_421_Labs\\FuelCell\\FuelCell.WindowsDX\\FuelCell.WindowsDX.csproj",
+      "projectUniqueName": "C:\\Repos\\MECH_421_Labs\\FlowerRun\\FuelCell.WindowsDX\\FuelCell.WindowsDX.csproj",
       "projectName": "FuelCell.WindowsDX",
-      "projectPath": "C:\\Users\\kylea\\Repos\\MECH_421_Labs\\FuelCell\\FuelCell.WindowsDX\\FuelCell.WindowsDX.csproj",
-      "packagesPath": "C:\\Users\\kylea\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\kylea\\Repos\\MECH_421_Labs\\FuelCell\\FuelCell.WindowsDX\\obj\\",
+      "projectPath": "C:\\Repos\\MECH_421_Labs\\FlowerRun\\FuelCell.WindowsDX\\FuelCell.WindowsDX.csproj",
+      "packagesPath": "C:\\Users\\Lenovo\\.nuget\\packages\\",
+      "outputPath": "C:\\Repos\\MECH_421_Labs\\FlowerRun\\FuelCell.WindowsDX\\obj\\",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-      ],
       "configFilePaths": [
-        "C:\\Users\\kylea\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+        "C:\\Users\\Lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -6042,8 +6037,8 @@
         "net8.0-windows7.0": {
           "targetAlias": "net8.0-windows",
           "projectReferences": {
-            "C:\\Users\\kylea\\Repos\\MECH_421_Labs\\FuelCell\\FuelCell.Core\\FuelCell.Core.csproj": {
-              "projectPath": "C:\\Users\\kylea\\Repos\\MECH_421_Labs\\FuelCell\\FuelCell.Core\\FuelCell.Core.csproj"
+            "C:\\Repos\\MECH_421_Labs\\FlowerRun\\FuelCell.Core\\FuelCell.Core.csproj": {
+              "projectPath": "C:\\Repos\\MECH_421_Labs\\FlowerRun\\FuelCell.Core\\FuelCell.Core.csproj"
             }
           }
         }
@@ -6092,7 +6087,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

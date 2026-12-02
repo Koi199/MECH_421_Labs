@@ -1,0 +1,290 @@
+******************************************************************************
+            TI ARM Clang Linker PC v5.1.1                      
+******************************************************************************
+>> Linked Fri Oct  2 16:01:09 2026
+
+OUTPUT FILE NAME:   <Exercise 3 - UART.out>
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 000001f1
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  FLASH                 00000000   00020000  00000278  0001fd88  R  X
+  SRAM                  20200000   00008000  00000201  00007dff  RW X
+  BCR_CONFIG            41c00000   000000ff  00000000  000000ff  R   
+  BSL_CONFIG            41c00100   00000080  00000000  00000080  R   
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    00000278   00000278    r-x
+  00000000    00000000    000000c0   000000c0    r-- .intvecs
+  000000c0    000000c0    000001a0   000001a0    r-x .text
+  00000260    00000260    00000018   00000018    r-- .cinit
+20200000    20200000    00000001   00000000    rw-
+  20200000    20200000    00000001   00000000    rw- .bss
+20207e00    20207e00    00000200   00000000    rw-
+  20207e00    20207e00    00000200   00000000    rw- .stack
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.intvecs   0    00000000    000000c0     
+                  00000000    000000c0     startup_mspm0g350x_ticlang.o (.intvecs)
+
+.text      0    000000c0    000001a0     
+                  000000c0    00000078     UART.o (.text.main)
+                  00000138    00000050     UART.o (.text.UART0_IRQHandler)
+                  00000188    0000003c     libc.a : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  000001c4    0000002c     ti_msp_dl_config.o (.text.SYSCFG_DL_initPower)
+                  000001f0    00000028     libc.a : boot_cortex_m.c.obj (.text:_c_int00_noargs)
+                  00000218    00000016            : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
+                  0000022e    0000000c     ti_msp_dl_config.o (.text.SYSCFG_DL_init)
+                  0000023a    0000000a     driverlib.a : dl_common.o (.text.DL_Common_delayCycles)
+                  00000244    00000006     libc.a : exit.c.obj (.text:abort)
+                  0000024a    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
+                  0000024e    00000004     startup_mspm0g350x_ticlang.o (.text.Reset_Handler)
+                  00000252    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
+                  00000256    00000002     startup_mspm0g350x_ticlang.o (.text.Default_Handler)
+                  00000258    00000002     ti_msp_dl_config.o (.text.SYSCFG_DL_GPIO_init)
+                  0000025a    00000006     --HOLE-- [fill = 0]
+
+.cinit     0    00000260    00000018     
+                  00000260    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  00000268    00000004     (__TI_handler_table)
+                  0000026c    00000008     (__TI_cinit_table)
+                  00000274    00000004     --HOLE-- [fill = 0]
+
+.init_array 
+*          0    00000000    00000000     UNINITIALIZED
+
+.binit     0    00000000    00000000     
+
+.bss       0    20200000    00000001     UNINITIALIZED
+                  20200000    00000001     (.common:receivedData)
+
+.stack     0    20207e00    00000200     UNINITIALIZED
+                  20207e00    00000004     libc.a : boot_cortex_m.c.obj (.stack)
+                  20207e04    000001fc     --HOLE--
+
+__llvm_prf_cnts 
+*          0    20200000    00000000     UNINITIALIZED
+
+__llvm_prf_bits 
+*          0    20200000    00000000     UNINITIALIZED
+
+MODULE SUMMARY
+
+       Module                         code   ro data   rw data
+       ------                         ----   -------   -------
+    .\
+       UART.o                         200    0         1      
+       startup_mspm0g350x_ticlang.o   6      192       0      
+       ti_msp_dl_config.o             58     0         0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         264    192       1      
+                                                              
+    C:/ti/mspm0_sdk_2_11_00_07/source/ti/driverlib/lib/ticlang/m0p/mspm0g1x0x_g3x0x/driverlib.a
+       dl_common.o                    10     0         0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         10     0         0      
+                                                              
+    C:\ti\ccs2101\ccs\tools\compiler\ti-cgt-armllvm_5.1.1.LTS\lib\armv6m-ti-none-eabi/c/libc.a
+       autoinit.c.obj                 60     0         0      
+       boot_cortex_m.c.obj            40     0         0      
+       copy_zero_init.c.obj           22     0         0      
+       exit.c.obj                     6      0         0      
+       pre_init.c.obj                 4      0         0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         132    0         0      
+                                                              
+    C:\ti\ccs2101\ccs\tools\compiler\ti-cgt-armllvm_5.1.1.LTS\lib\armv6m-ti-none-eabi/c/libsysbm.a
+       hostexit.c.obj                 4      0         0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         4      0         0      
+                                                              
+       Stack:                         0      0         512    
+       Linker Generated:              0      20        0      
+    +--+------------------------------+------+---------+---------+
+       Grand Total:                   410    212       513    
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 0000026c records: 1, size/record: 8, table size: 8
+	.bss: load addr=00000260, load size=00000008 bytes, run addr=20200000, run size=00000001 bytes, compression=zero_init
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 00000268 records: 1, size/record: 4, table size: 4
+	index: 0, handler: __TI_zero_init
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                          
+-------   ----                          
+00000257  ADC0_IRQHandler               
+00000257  ADC1_IRQHandler               
+00000257  AES_IRQHandler                
+0000024a  C$$EXIT                       
+00000257  CANFD0_IRQHandler             
+00000257  DAC0_IRQHandler               
+0000023b  DL_Common_delayCycles         
+00000257  DMA_IRQHandler                
+00000257  Default_Handler               
+00000257  GROUP0_IRQHandler             
+00000257  GROUP1_IRQHandler             
+0000024b  HOSTexit                      
+00000257  HardFault_Handler             
+00000257  I2C0_IRQHandler               
+00000257  I2C1_IRQHandler               
+00000257  NMI_Handler                   
+00000257  PendSV_Handler                
+00000257  RTC_IRQHandler                
+0000024f  Reset_Handler                 
+00000257  SPI0_IRQHandler               
+00000257  SPI1_IRQHandler               
+00000257  SVC_Handler                   
+00000259  SYSCFG_DL_GPIO_init           
+0000022f  SYSCFG_DL_init                
+000001c5  SYSCFG_DL_initPower           
+00000257  SysTick_Handler               
+00000257  TIMA0_IRQHandler              
+00000257  TIMA1_IRQHandler              
+00000257  TIMG0_IRQHandler              
+00000257  TIMG12_IRQHandler             
+00000257  TIMG6_IRQHandler              
+00000257  TIMG7_IRQHandler              
+00000257  TIMG8_IRQHandler              
+00000139  UART0_IRQHandler              
+00000257  UART1_IRQHandler              
+00000257  UART2_IRQHandler              
+00000257  UART3_IRQHandler              
+20208000  __STACK_END                   
+00000200  __STACK_SIZE                  
+00000000  __TI_ATRegion0_region_sz      
+00000000  __TI_ATRegion0_src_addr       
+00000000  __TI_ATRegion0_trg_addr       
+00000000  __TI_ATRegion1_region_sz      
+00000000  __TI_ATRegion1_src_addr       
+00000000  __TI_ATRegion1_trg_addr       
+00000000  __TI_ATRegion2_region_sz      
+00000000  __TI_ATRegion2_src_addr       
+00000000  __TI_ATRegion2_trg_addr       
+0000026c  __TI_CINIT_Base               
+00000274  __TI_CINIT_Limit              
+00000274  __TI_CINIT_Warm               
+00000268  __TI_Handler_Table_Base       
+0000026c  __TI_Handler_Table_Limit      
+00000189  __TI_auto_init_nobinit_nopinit
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+00000000  __TI_static_base__            
+00000219  __TI_zero_init_nomemset       
+ffffffff  __binit__                     
+UNDEFED   __mpu_init                    
+20207e00  __stack                       
+20200000  __start___llvm_prf_bits       
+20200000  __start___llvm_prf_cnts       
+20200000  __stop___llvm_prf_bits        
+20200000  __stop___llvm_prf_cnts        
+000001f1  _c_int00_noargs               
+UNDEFED   _system_post_cinit            
+00000253  _system_pre_init              
+00000245  abort                         
+ffffffff  binit                         
+00000000  interruptVectors              
+000000c1  main                          
+20200000  receivedData                  
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                          
+-------   ----                          
+00000000  __TI_ATRegion0_region_sz      
+00000000  __TI_ATRegion0_src_addr       
+00000000  __TI_ATRegion0_trg_addr       
+00000000  __TI_ATRegion1_region_sz      
+00000000  __TI_ATRegion1_src_addr       
+00000000  __TI_ATRegion1_trg_addr       
+00000000  __TI_ATRegion2_region_sz      
+00000000  __TI_ATRegion2_src_addr       
+00000000  __TI_ATRegion2_trg_addr       
+00000000  __TI_static_base__            
+00000000  interruptVectors              
+000000c1  main                          
+00000139  UART0_IRQHandler              
+00000189  __TI_auto_init_nobinit_nopinit
+000001c5  SYSCFG_DL_initPower           
+000001f1  _c_int00_noargs               
+00000200  __STACK_SIZE                  
+00000219  __TI_zero_init_nomemset       
+0000022f  SYSCFG_DL_init                
+0000023b  DL_Common_delayCycles         
+00000245  abort                         
+0000024a  C$$EXIT                       
+0000024b  HOSTexit                      
+0000024f  Reset_Handler                 
+00000253  _system_pre_init              
+00000257  ADC0_IRQHandler               
+00000257  ADC1_IRQHandler               
+00000257  AES_IRQHandler                
+00000257  CANFD0_IRQHandler             
+00000257  DAC0_IRQHandler               
+00000257  DMA_IRQHandler                
+00000257  Default_Handler               
+00000257  GROUP0_IRQHandler             
+00000257  GROUP1_IRQHandler             
+00000257  HardFault_Handler             
+00000257  I2C0_IRQHandler               
+00000257  I2C1_IRQHandler               
+00000257  NMI_Handler                   
+00000257  PendSV_Handler                
+00000257  RTC_IRQHandler                
+00000257  SPI0_IRQHandler               
+00000257  SPI1_IRQHandler               
+00000257  SVC_Handler                   
+00000257  SysTick_Handler               
+00000257  TIMA0_IRQHandler              
+00000257  TIMA1_IRQHandler              
+00000257  TIMG0_IRQHandler              
+00000257  TIMG12_IRQHandler             
+00000257  TIMG6_IRQHandler              
+00000257  TIMG7_IRQHandler              
+00000257  TIMG8_IRQHandler              
+00000257  UART1_IRQHandler              
+00000257  UART2_IRQHandler              
+00000257  UART3_IRQHandler              
+00000259  SYSCFG_DL_GPIO_init           
+00000268  __TI_Handler_Table_Base       
+0000026c  __TI_CINIT_Base               
+0000026c  __TI_Handler_Table_Limit      
+00000274  __TI_CINIT_Limit              
+00000274  __TI_CINIT_Warm               
+20200000  __start___llvm_prf_bits       
+20200000  __start___llvm_prf_cnts       
+20200000  __stop___llvm_prf_bits        
+20200000  __stop___llvm_prf_cnts        
+20200000  receivedData                  
+20207e00  __stack                       
+20208000  __STACK_END                   
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+ffffffff  __binit__                     
+ffffffff  binit                         
+UNDEFED   __mpu_init                    
+UNDEFED   _system_post_cinit            
+
+[74 symbols]

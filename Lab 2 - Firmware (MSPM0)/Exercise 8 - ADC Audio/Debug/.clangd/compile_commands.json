@@ -1,0 +1,17 @@
+[
+   {
+      "directory" : "C:/Repos/MECH_421_Labs/Lab 2 - Firmware (MSPM0)/Exercise 8 - ADC Audio/Debug",
+      "command"   : "clang++ -I\"C:/Repos/MECH_421_Labs/Lab 2 - Firmware (MSPM0)/Exercise 8 - ADC Audio\" -I\"C:/ti/mspm0_sdk_2_11_00_07/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_11_00_07/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/Repos/MECH_421_Labs/Lab 2 - Firmware (MSPM0)/Exercise 8 - ADC Audio/adc_audio.c"
+   },
+   {
+      "directory" : "C:/Repos/MECH_421_Labs/Lab 2 - Firmware (MSPM0)/Exercise 8 - ADC Audio/Debug",
+      "command"   : "clang++ -I\"C:/Repos/MECH_421_Labs/Lab 2 - Firmware (MSPM0)/Exercise 8 - ADC Audio\" -I\"C:/ti/mspm0_sdk_2_11_00_07/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_11_00_07/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/Repos/MECH_421_Labs/Lab 2 - Firmware (MSPM0)/Exercise 8 - ADC Audio/startup_mspm0g350x_ticlang.c"
+   },
+   {
+      "directory" : "C:/Repos/MECH_421_Labs/Lab 2 - Firmware (MSPM0)/Exercise 8 - ADC Audio/Debug",
+      "command"   : "clang++ -I\"C:/Repos/MECH_421_Labs/Lab 2 - Firmware (MSPM0)/Exercise 8 - ADC Audio\" -I\"C:/ti/mspm0_sdk_2_11_00_07/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_11_00_07/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/Repos/MECH_421_Labs/Lab 2 - Firmware (MSPM0)/Exercise 8 - ADC Audio/ti_msp_dl_config.c"
+   }
+]

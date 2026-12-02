@@ -53,6 +53,7 @@
             this.label_AxesAverage = new System.Windows.Forms.Label();
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
             this.label_AverageAx = new System.Windows.Forms.Label();
+            this.textBox_Minx100 = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.textBox_Miny100 = new System.Windows.Forms.TextBox();
             this.label_AverageAz = new System.Windows.Forms.Label();
@@ -60,18 +61,17 @@
             this.button_reset = new System.Windows.Forms.Button();
             this.textBox_Orientation = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.serialPort_MSP430 = new System.IO.Ports.SerialPort(this.components);
             this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
-            this.label3 = new System.Windows.Forms.Label();
-            this.textBox_Minx100 = new System.Windows.Forms.TextBox();
-            this.textBox_Maxx100 = new System.Windows.Forms.TextBox();
-            this.label6 = new System.Windows.Forms.Label();
-            this.textBox_Maxy100 = new System.Windows.Forms.TextBox();
-            this.label7 = new System.Windows.Forms.Label();
             this.textBox_Maxz100 = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.textBox_Maxy100 = new System.Windows.Forms.TextBox();
+            this.label6 = new System.Windows.Forms.Label();
+            this.textBox_Maxx100 = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
             this.tableLayoutPanel5 = new System.Windows.Forms.TableLayoutPanel();
-            this.label = new System.Windows.Forms.Label();
             this.textBox_TotalAcc = new System.Windows.Forms.TextBox();
+            this.label = new System.Windows.Forms.Label();
+            this.serialPort_MSP430 = new System.IO.Ports.SerialPort(this.components);
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.tableLayoutPanel3.SuspendLayout();
@@ -226,7 +226,7 @@
             this.comboBoxCOMPorts.FormattingEnabled = true;
             this.comboBoxCOMPorts.Location = new System.Drawing.Point(3, 3);
             this.comboBoxCOMPorts.Name = "comboBoxCOMPorts";
-            this.comboBoxCOMPorts.Size = new System.Drawing.Size(235, 24);
+            this.comboBoxCOMPorts.Size = new System.Drawing.Size(235, 28);
             this.comboBoxCOMPorts.TabIndex = 0;
             this.comboBoxCOMPorts.SelectedIndexChanged += new System.EventHandler(this.comboBoxCOMPorts_SelectedIndexChanged);
             // 
@@ -286,7 +286,7 @@
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 1;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
             this.tableLayoutPanel2.Size = new System.Drawing.Size(476, 34);
             this.tableLayoutPanel2.TabIndex = 22;
             // 
@@ -416,6 +416,15 @@
             this.label_AverageAx.Text = "Min Ax:";
             this.label_AverageAx.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // textBox_Minx100
+            // 
+            this.textBox_Minx100.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textBox_Minx100.Location = new System.Drawing.Point(51, 3);
+            this.textBox_Minx100.Multiline = true;
+            this.textBox_Minx100.Name = "textBox_Minx100";
+            this.textBox_Minx100.Size = new System.Drawing.Size(104, 35);
+            this.textBox_Minx100.TabIndex = 1;
+            // 
             // label4
             // 
             this.label4.AutoSize = true;
@@ -492,11 +501,6 @@
             this.label5.Text = "Orientation:";
             this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // serialPort_MSP430
-            // 
-            this.serialPort_MSP430.PortName = "COM7";
-            this.serialPort_MSP430.DataReceived += new System.IO.Ports.SerialDataReceivedEventHandler(this.serialPort_MSP430_DataReceived);
-            // 
             // tableLayoutPanel4
             // 
             this.tableLayoutPanel4.ColumnCount = 6;
@@ -521,56 +525,14 @@
             this.tableLayoutPanel4.Size = new System.Drawing.Size(476, 39);
             this.tableLayoutPanel4.TabIndex = 39;
             // 
-            // label3
+            // textBox_Maxz100
             // 
-            this.label3.AutoSize = true;
-            this.label3.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(3, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(42, 39);
-            this.label3.TabIndex = 1;
-            this.label3.Text = "Max Ax:";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // textBox_Minx100
-            // 
-            this.textBox_Minx100.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textBox_Minx100.Location = new System.Drawing.Point(51, 3);
-            this.textBox_Minx100.Multiline = true;
-            this.textBox_Minx100.Name = "textBox_Minx100";
-            this.textBox_Minx100.Size = new System.Drawing.Size(104, 35);
-            this.textBox_Minx100.TabIndex = 1;
-            // 
-            // textBox_Maxx100
-            // 
-            this.textBox_Maxx100.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textBox_Maxx100.Location = new System.Drawing.Point(51, 3);
-            this.textBox_Maxx100.Multiline = true;
-            this.textBox_Maxx100.Name = "textBox_Maxx100";
-            this.textBox_Maxx100.Size = new System.Drawing.Size(104, 33);
-            this.textBox_Maxx100.TabIndex = 2;
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(161, 0);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(42, 39);
-            this.label6.TabIndex = 3;
-            this.label6.Text = "Max Ay:";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // textBox_Maxy100
-            // 
-            this.textBox_Maxy100.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textBox_Maxy100.Location = new System.Drawing.Point(209, 3);
-            this.textBox_Maxy100.Multiline = true;
-            this.textBox_Maxy100.Name = "textBox_Maxy100";
-            this.textBox_Maxy100.Size = new System.Drawing.Size(104, 33);
-            this.textBox_Maxy100.TabIndex = 4;
+            this.textBox_Maxz100.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textBox_Maxz100.Location = new System.Drawing.Point(367, 3);
+            this.textBox_Maxz100.Multiline = true;
+            this.textBox_Maxz100.Name = "textBox_Maxz100";
+            this.textBox_Maxz100.Size = new System.Drawing.Size(106, 33);
+            this.textBox_Maxz100.TabIndex = 6;
             // 
             // label7
             // 
@@ -584,14 +546,47 @@
             this.label7.Text = "Max Az:";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // textBox_Maxz100
+            // textBox_Maxy100
             // 
-            this.textBox_Maxz100.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textBox_Maxz100.Location = new System.Drawing.Point(367, 3);
-            this.textBox_Maxz100.Multiline = true;
-            this.textBox_Maxz100.Name = "textBox_Maxz100";
-            this.textBox_Maxz100.Size = new System.Drawing.Size(106, 33);
-            this.textBox_Maxz100.TabIndex = 6;
+            this.textBox_Maxy100.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textBox_Maxy100.Location = new System.Drawing.Point(209, 3);
+            this.textBox_Maxy100.Multiline = true;
+            this.textBox_Maxy100.Name = "textBox_Maxy100";
+            this.textBox_Maxy100.Size = new System.Drawing.Size(104, 33);
+            this.textBox_Maxy100.TabIndex = 4;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(161, 0);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(42, 39);
+            this.label6.TabIndex = 3;
+            this.label6.Text = "Max Ay:";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // textBox_Maxx100
+            // 
+            this.textBox_Maxx100.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textBox_Maxx100.Location = new System.Drawing.Point(51, 3);
+            this.textBox_Maxx100.Multiline = true;
+            this.textBox_Maxx100.Name = "textBox_Maxx100";
+            this.textBox_Maxx100.Size = new System.Drawing.Size(104, 33);
+            this.textBox_Maxx100.TabIndex = 2;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(3, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(42, 39);
+            this.label3.TabIndex = 1;
+            this.label3.Text = "Max Ax:";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tableLayoutPanel5
             // 
@@ -613,18 +608,6 @@
             this.tableLayoutPanel5.Size = new System.Drawing.Size(476, 88);
             this.tableLayoutPanel5.TabIndex = 40;
             // 
-            // label
-            // 
-            this.label.AutoSize = true;
-            this.label.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label.Location = new System.Drawing.Point(2, 0);
-            this.label.Name = "label";
-            this.label.Size = new System.Drawing.Size(110, 70);
-            this.label.TabIndex = 2;
-            this.label.Text = "Total Acc:";
-            this.label.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // textBox_TotalAcc
             // 
             this.textBox_TotalAcc.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -633,6 +616,24 @@
             this.textBox_TotalAcc.Name = "textBox_TotalAcc";
             this.textBox_TotalAcc.Size = new System.Drawing.Size(326, 82);
             this.textBox_TotalAcc.TabIndex = 3;
+            // 
+            // label
+            // 
+            this.label.AutoSize = true;
+            this.label.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label.Location = new System.Drawing.Point(3, 0);
+            this.label.Name = "label";
+            this.label.Size = new System.Drawing.Size(138, 88);
+            this.label.TabIndex = 2;
+            this.label.Text = "Total Acc:";
+            this.label.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // serialPort_MSP430
+            // 
+            this.serialPort_MSP430.BaudRate = 115200;
+            this.serialPort_MSP430.PortName = "COM7";
+            this.serialPort_MSP430.DataReceived += new System.IO.Ports.SerialDataReceivedEventHandler(this.serialPort_MSP430_DataReceived);
             // 
             // Form1
             // 

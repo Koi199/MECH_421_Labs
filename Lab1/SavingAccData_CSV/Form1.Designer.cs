@@ -352,6 +352,7 @@
             // 
             // serialPort_MSP430
             // 
+            this.serialPort_MSP430.BaudRate = 115200;
             this.serialPort_MSP430.PortName = "COM7";
             this.serialPort_MSP430.DataReceived += new System.IO.Ports.SerialDataReceivedEventHandler(this.serialPort_MSP430_DataReceived);
             // 

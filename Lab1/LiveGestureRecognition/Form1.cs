@@ -1,261 +1,98 @@
 ﻿using System;
-using System.CodeDom.Compiler;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
+using System.Diagnostics;
 using System.IO;
 using System.IO.Ports;
-using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 
 namespace LiveGestureRecognition
 {
+    // ======================================================================
+    //  Form
+    // ======================================================================
+
     public partial class Form1 : Form
     {
-        // Enhanced accelerometer data structure
-        public class AccelerometerReading
-        {
-            public float X { get; set; }
-            public float Y { get; set; }
-            public float Z { get; set; }
-            public DateTime Timestamp { get; set; }
+        // ---- sensor / protocol constants ----
+        private const float COUNTS_CENTER = 127f;
+        private const float COUNTS_PER_G = 65f;
+        private const int SYNC_BYTE = 255;
 
-            public AccelerometerReading(float x, float y, float z)
-            {
-                X = x;
-                Y = y;
-                Z = z;
-                Timestamp = DateTime.Now;
-            }
-        }
+        // Set this to your real sample rate (the title bar shows the measured rate once connected).
+        private const int SAMPLE_RATE_HZ = 100;
+        private const int SEQUENCE_TIMEOUT_MS = 3000;   // quiet time after the last direction before the sequence is judged
+        private const int STATS_WINDOW = 100;
+        private const int MAX_RAW_TEXT = 2000;
 
-        // Smoothing and filtering processor
-        public class AccelerometerProcessor
-        {
-            private readonly Queue<AccelerometerReading> _dataHistory;
-            private readonly int _smoothingWindowSize;
-            private AccelerometerReading _baselineCalibration;
+        private enum DataStream { LEAD, Ax, Ay, Az }
 
-            public float DeadZone { get; set; } = 5.0f;  // Adjusted for your 0-255 range
-            public float SmoothingAlpha { get; set; } = 0.3f;
-            public int MovingAverageWindow { get; set; } = 5;
-            public bool UseMovingAverage { get; set; } = true;
-            public bool UseLowPassFilter { get; set; } = true;
-            public bool UseDeadZone { get; set; } = true;
-
-            public AccelerometerReading RawData { get; private set; }
-            public AccelerometerReading SmoothedData { get; private set; }
-            public AccelerometerReading FinalData { get; private set; }
-
-            private AccelerometerReading _previousSmoothed;
-            private AccelerometerReading _previousFinal;
-
-            public AccelerometerProcessor(int smoothingWindowSize = 5)
-            {
-                _smoothingWindowSize = Math.Max(1, smoothingWindowSize);
-                _dataHistory = new Queue<AccelerometerReading>(_smoothingWindowSize);
-                _baselineCalibration = new AccelerometerReading(127.5f, 127.5f, 127.5f); // Middle of 0-255 range
-
-                RawData = new AccelerometerReading(127.5f, 127.5f, 127.5f);
-                SmoothedData = new AccelerometerReading(127.5f, 127.5f, 127.5f);
-                FinalData = new AccelerometerReading(127.5f, 127.5f, 127.5f);
-                _previousSmoothed = new AccelerometerReading(127.5f, 127.5f, 127.5f);
-                _previousFinal = new AccelerometerReading(127.5f, 127.5f, 127.5f);
-            }
-
-            public AccelerometerReading ProcessData(int x, int y, int z)
-            {
-                // Convert to float and store raw data
-                RawData = new AccelerometerReading(x, y, z);
-
-                // Add to history
-                _dataHistory.Enqueue(new AccelerometerReading(x, y, z));
-                if (_dataHistory.Count > _smoothingWindowSize)
-                {
-                    _dataHistory.Dequeue();
-                }
-
-                // Apply smoothing
-                SmoothedData = ApplySmoothing(RawData);
-
-                // Apply calibration
-                var calibrated = ApplyCalibration(SmoothedData);
-
-                // Apply dead zone
-                FinalData = ApplyDeadZone(calibrated);
-
-                // Update previous values
-                _previousSmoothed = new AccelerometerReading(SmoothedData.X, SmoothedData.Y, SmoothedData.Z);
-                _previousFinal = new AccelerometerReading(FinalData.X, FinalData.Y, FinalData.Z);
-
-                return FinalData;
-            }
-
-            private AccelerometerReading ApplyLowPassFilter(AccelerometerReading current)
-            {
-                float smoothedX = SmoothingAlpha * current.X + (1 - SmoothingAlpha) * _previousSmoothed.X;
-                float smoothedY = SmoothingAlpha * current.Y + (1 - SmoothingAlpha) * _previousSmoothed.Y;
-                float smoothedZ = SmoothingAlpha * current.Z + (1 - SmoothingAlpha) * _previousSmoothed.Z;
-
-                return new AccelerometerReading(smoothedX, smoothedY, smoothedZ);
-            }
-
-            private AccelerometerReading ApplyMovingAverage()
-            {
-                if (_dataHistory.Count == 0)
-                    return new AccelerometerReading(127.5f, 127.5f, 127.5f);
-
-                float avgX = _dataHistory.Average(d => d.X);
-                float avgY = _dataHistory.Average(d => d.Y);
-                float avgZ = _dataHistory.Average(d => d.Z);
-
-                return new AccelerometerReading(avgX, avgY, avgZ);
-            }
-
-            private AccelerometerReading ApplySmoothing(AccelerometerReading rawData)
-            {
-                AccelerometerReading result = rawData;
-
-                if (UseMovingAverage && _dataHistory.Count > 1)
-                {
-                    result = ApplyMovingAverage();
-                }
-
-                if (UseLowPassFilter)
-                {
-                    result = ApplyLowPassFilter(result);
-                }
-
-                return result;
-            }
-
-            private AccelerometerReading ApplyCalibration(AccelerometerReading data)
-            {
-                return new AccelerometerReading(
-                    data.X - _baselineCalibration.X,
-                    data.Y - _baselineCalibration.Y,
-                    data.Z - _baselineCalibration.Z
-                );
-            }
-
-            private AccelerometerReading ApplyDeadZone(AccelerometerReading current)
-            {
-                if (!UseDeadZone)
-                    return current;
-
-                float deltaX = Math.Abs(current.X - _previousFinal.X);
-                float deltaY = Math.Abs(current.Y - _previousFinal.Y);
-                float deltaZ = Math.Abs(current.Z - _previousFinal.Z);
-
-                float newX = deltaX > DeadZone ? current.X : _previousFinal.X;
-                float newY = deltaY > DeadZone ? current.Y : _previousFinal.Y;
-                float newZ = deltaZ > DeadZone ? current.Z : _previousFinal.Z;
-
-                return new AccelerometerReading(newX, newY, newZ);
-            }
-
-            public void Calibrate()
-            {
-                if (_dataHistory.Count > 0)
-                {
-                    _baselineCalibration = ApplyMovingAverage();
-                }
-                else
-                {
-                    _baselineCalibration = new AccelerometerReading(RawData.X, RawData.Y, RawData.Z);
-                }
-            }
-
-            public float GetAccelerationMagnitude()
-            {
-                return (float)Math.Sqrt(FinalData.X * FinalData.X + FinalData.Y * FinalData.Y + FinalData.Z * FinalData.Z);
-            }
-
-            public bool DetectThrow(float threshold = 50.0f)
-            {
-                return GetAccelerationMagnitude() > threshold;
-            }
-        }
-
-
-        private string serialDataString = "";
-        private Timer myTimer = new Timer();
-        private Timer GestureTimeout = new Timer();
-        private enum DataStream { LEAD, Ax, Ay, Az };
-        private DataStream nextDataStream;
+        // ---- serial / frame parsing ----
+        private readonly ConcurrentQueue<int> dataQueue = new ConcurrentQueue<int>();
+        private DataStream nextDataStream = DataStream.LEAD;
         private int rawAx, rawAy, rawAz;
-        private const int x_offset = 127;
-        private const int y_offset = 127;
-        private const int z_offset = 127;
 
-        // Enhanced with accelerometer processor
-        private AccelerometerProcessor accelerometerProcessor;
+        // ---- detection ----
+        private readonly DirectionDetector detector = new DirectionDetector();
+        private readonly List<string> finalizedGestures = new List<string>();
+        private int samplesSinceGesture;
+        private bool capturing;
 
-        private ConcurrentQueue<Int32> dataQueue = new ConcurrentQueue<Int32>();
-        private ConcurrentQueue<Int32> dataQueue_Ax = new ConcurrentQueue<Int32>();
-        private ConcurrentQueue<Int32> dataQueue_Ay = new ConcurrentQueue<Int32>();
-        private ConcurrentQueue<Int32> dataQueue_Az = new ConcurrentQueue<Int32>();
+        // ---- UI plumbing ----
+        private readonly Timer myTimer = new Timer();
+        private string baseTitle = "";
+        private int lastAx, lastAy, lastAz;
+        private bool haveSample;
 
-        private List<int> gestureBuffer = new List<int>();
-        private Queue<String> detectedGestures = new Queue<String>();
-        private Queue<String> finalizedGestures = new Queue<String>();
+        // ---- rate measurement ----
+        private readonly Stopwatch rateWatch = Stopwatch.StartNew();
+        private int sampleCount;
 
-        private const int GESTURE_TIMEOUT_MS = 3000;
-        private State CurrentState = 0;
-        private bool stateProcessed = false;
+        // ---- rolling window stats (min/max/mean over STATS_WINDOW samples) ----
+        private int statCount;
+        private int minX, maxX, minY, maxY, minZ, maxZ;
+        private long sumX, sumY, sumZ;
 
-        private List<int> Last100Ax = new List<int>();
-        private List<int> Last100Ay = new List<int>();
-        private List<int> Last100Az = new List<int>();
-
-        // Average calculation variables
-        // Calculate start index and count for the slice
-        int takeCount;
-        int startIndex;
-        // Slice using GetRange
-        private List<int> last100 = new List<int>();
-        // Calculate average
-        double avg;
-
-
-        enum State
+        // ---- gesture vocabulary ----
+        // Steps are listed WITHOUT consecutive repeats (repeats are collapsed before matching).
+        private class GesturePattern
         {
-            IDLE = 0,
-            START,
-            GESTUREDETECTED,
-            WAITFORMOREGESTURES,
-            GESTURECOMPLETED
+            public readonly string Name;
+            public readonly string[] Steps;
+            public GesturePattern(string name, params string[] steps) { Name = name; Steps = steps; }
         }
 
-        enum Gesture
+        private readonly List<GesturePattern> patterns = new List<GesturePattern>
         {
-            NONE = 0,
-            POS_X, POS_Y, POS_Z, NEG_X, NEG_Y, NEG_Z
-        }
+            new GesturePattern("Hand Up",    "POS_Z"),
+            new GesturePattern("Frisbee throw", "POS_X", "POS_Y"),
+            new GesturePattern("Slam dunk",    "POS_Z", "POS_X", "NEG_Z"),
+        };
 
         public Form1()
         {
             InitializeComponent();
 
-            // Initialize accelerometer processor
-            accelerometerProcessor = new AccelerometerProcessor(smoothingWindowSize: 5);
+            detector.Center = COUNTS_CENTER;
+            detector.CountsPerG = COUNTS_PER_G;
 
-            // Configure for Pokemon throwing (responsive but not too sensitive)
-            accelerometerProcessor.SmoothingAlpha = 0.6f;
-            accelerometerProcessor.DeadZone = 3.0f;
-            accelerometerProcessor.UseMovingAverage = true;
-            accelerometerProcessor.UseLowPassFilter = true;
-            accelerometerProcessor.UseDeadZone = true;
+            // Tune these against your recorded gestures (see SegmentEvaluated output in the Debug window).
+            //detector.StartG = 1.0f;
+            //detector.EndG = 0.4f;
+            //detector.MinImpulse = 1.5f;
+            //detector.DominanceRatio = 1.8f;
 
+            detector.Detected += OnDirectionDetected;
+            detector.SegmentEvaluated += rep => Debug.WriteLine(rep.ToString());
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            baseTitle = this.Text;
+
             comboBoxCOMPorts.Items.Clear();
-            comboBoxCOMPorts.Items.AddRange(System.IO.Ports.SerialPort.GetPortNames());
+            comboBoxCOMPorts.Items.AddRange(SerialPort.GetPortNames());
             if (comboBoxCOMPorts.Items.Count == 0)
             {
                 comboBoxCOMPorts.Text = "No COM ports!";
@@ -267,16 +104,14 @@ namespace LiveGestureRecognition
 
             buttonConnectSerial.Text = "Connect Serial";
 
-            GestureTimeout.Interval = GESTURE_TIMEOUT_MS;
-            GestureTimeout.Tick += (s, args) =>
-            {
-                GestureTimeout.Stop();
-            };
-
-            myTimer.Interval = 50; // Increased frequency for smoother game response
+            myTimer.Interval = 20;   // UI refresh only; detection is sample-count based
             myTimer.Tick += UpdateDataStream;
             myTimer.Start();
         }
+
+        // ------------------------------------------------------------------
+        //  UI tick: drain serial queue, feed detector, refresh readouts
+        // ------------------------------------------------------------------
 
         private void UpdateDataStream(object sender, EventArgs e)
         {
@@ -284,15 +119,47 @@ namespace LiveGestureRecognition
             {
                 textBox_CurrentState.Text = serialPort_MSP430.BytesToRead.ToString();
             }
-            textBox_gesturebuffercount.Text = string.Join(", ", finalizedGestures.ToList());
             textBox_DataQSize.Text = dataQueue.Count.ToString();
 
-            while (dataQueue.TryDequeue(out int value))
+            var rawText = new StringBuilder();
+            int value;
+            while (dataQueue.TryDequeue(out value))
             {
-                textBox_Data.AppendText(value.ToString() + ", ");
+                if (rawText.Length < 200) rawText.Append(value).Append(", ");
                 processDataQueue(value);
             }
+            if (rawText.Length > 0) AppendRawText(rawText.ToString());
+
+            textBox_gesturebuffercount.Text = string.Join(", ", finalizedGestures);
+
+            if (haveSample)
+            {
+                textBox_Ax.Text = "Raw: " + lastAx;
+                textBox_Ay.Text = "Raw: " + lastAy;
+                textBox_Az.Text = "Raw: " + lastAz;
+                textBox_Orientation.Text = DetermineOrientation();
+            }
+
+            if (rateWatch.ElapsedMilliseconds >= 1000)
+            {
+                double hz = sampleCount * 1000.0 / rateWatch.ElapsedMilliseconds;
+                sampleCount = 0;
+                rateWatch.Restart();
+                this.Text = serialPort_MSP430.IsOpen ? string.Format("{0} ({1:F0} Hz)", baseTitle, hz) : baseTitle;
+            }
         }
+
+        // Unbounded text growth was slowing the UI thread, so cap it.
+        private void AppendRawText(string s)
+        {
+            textBox_Data.AppendText(s);
+            if (textBox_Data.TextLength > MAX_RAW_TEXT)
+                textBox_Data.Text = textBox_Data.Text.Substring(textBox_Data.TextLength - MAX_RAW_TEXT / 2);
+        }
+
+        // ------------------------------------------------------------------
+        //  Serial
+        // ------------------------------------------------------------------
 
         private void comboBoxCOMPorts_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -308,29 +175,24 @@ namespace LiveGestureRecognition
             {
                 if (!serialPort_MSP430.IsOpen)
                 {
-                    string transmit = "a";
-                    byte[] TxByte = Encoding.Unicode.GetBytes(transmit);
+                    ResetRuntimeState();
 
                     serialPort_MSP430.Open();
-                    serialPort_MSP430.Write(TxByte, 0, 1);
+                    serialPort_MSP430.Write(new byte[] { (byte)'(' }, 0, 1);
 
                     buttonConnectSerial.Text = "Disconnect Serial";
                     comboBoxCOMPorts.Enabled = false;
-                    CurrentState = State.START;
-
-                    // Calibrate the accelerometer on connection
-                    accelerometerProcessor.Calibrate();
+                    capturing = true;   // detector learns gravity from the first samples; keep the board still briefly
                 }
                 else
                 {
-                    string transmit = "z";
-                    byte[] TxByte = Encoding.Unicode.GetBytes(transmit);
-                    serialPort_MSP430.Write(TxByte, 0, 1);
+                    capturing = false;
+                    serialPort_MSP430.Write(new byte[] { (byte)')' }, 0, 1);
                     serialPort_MSP430.Close();
 
                     buttonConnectSerial.Text = "Connect Serial";
                     comboBoxCOMPorts.Enabled = true;
-                    CurrentState = State.IDLE;
+                    this.Text = baseTitle;
                 }
             }
             catch (Exception ex)
@@ -344,297 +206,521 @@ namespace LiveGestureRecognition
                 }
                 else
                 {
+                    capturing = false;
                     buttonConnectSerial.Text = "Connect Serial";
                     comboBoxCOMPorts.Enabled = true;
                 }
             }
         }
 
+        // Runs on a serial thread: only read and enqueue, nothing else.
         private void serialPort_MSP430_DataReceived(object sender, SerialDataReceivedEventArgs e)
         {
-            int newByte = 0;
-            while (serialPort_MSP430.BytesToRead > 0 && serialPort_MSP430.IsOpen)
+            try
             {
-                newByte = serialPort_MSP430.ReadByte();
-                dataQueue.Enqueue(newByte);
-                serialDataString = serialDataString + newByte.ToString() + ", ";
+                int n = serialPort_MSP430.BytesToRead;
+                if (n <= 0) return;
+
+                byte[] buf = new byte[n];
+                int read = serialPort_MSP430.Read(buf, 0, n);
+                for (int i = 0; i < read; i++) dataQueue.Enqueue(buf[i]);
             }
+            catch (InvalidOperationException) { }   // port closed mid-read
+            catch (IOException) { }                 // device unplugged
         }
 
+        // Frame format: 255, Ax, Ay, Az. A sync byte mid-frame drops the partial frame and resyncs.
+        // NOTE: the sensor must never send 255 as data (clamp to 254 in the MSP430 firmware).
         private void processDataQueue(int value)
         {
-            if (value == 255)
+            if (value == SYNC_BYTE)
             {
                 nextDataStream = DataStream.Ax;
-            }
-            else
-            {
-                switch (nextDataStream)
-                {
-                    case DataStream.Ax:
-                        dataQueue_Ax.Enqueue(value);
-                        rawAx = value;
-                        nextDataStream = DataStream.Ay;
-                        break;
-                    case DataStream.Ay:
-                        dataQueue_Ay.Enqueue(value);
-                        rawAy = value;
-                        nextDataStream = DataStream.Az;
-                        break;
-                    case DataStream.Az:
-                        dataQueue_Az.Enqueue(value);
-                        rawAz = value;
-
-                        if (dataQueue_Ax.TryDequeue(out int ax) &&
-                            dataQueue_Ay.TryDequeue(out int ay) &&
-                            dataQueue_Az.TryDequeue(out int az))
-                        {   
-                            Last100Ax.Add(ax);
-                            Last100Ay.Add(ay);
-                            Last100Az.Add(az);
-
-                            // Process through accelerometer processor for smoothing
-                            var processedData = accelerometerProcessor.ProcessData(ax, ay, az);
-
-                            // Update display with both raw and processed data
-                            textBox_Ax.Text = $"Raw: {ax}";
-                            textBox_Ay.Text = $"Raw: {ay}";
-                            textBox_Az.Text = $"Raw: {az}";
-
-                            // Use original gesture recognition with raw values
-                            gestureBuffer.Add(ax);
-                            gestureBuffer.Add(ay);
-                            gestureBuffer.Add(az);
-
-                            textBox_Orientation.Text = DetermineOrientation(ax, ay, az);
-
-                            stateMachine();
-
-                        }
-
-                        nextDataStream = DataStream.LEAD;
-                        break;
-                }
-
-                // Calculate and display averages over 100 data points
-                if (Last100Ax.Count >= 100)
-                {
-                    double minx = (Last100Ax.Min() - x_offset)/25;
-                    double maxx = (Last100Ax.Max() - x_offset)/25;
-                    textBox_Minx100.Text = minx.ToString();
-                    textBox_Maxx100.Text = maxx.ToString();
-                    Last100Ax.Clear();
-                }
-                if (Last100Ay.Count >= 100)
-                {
-                    double miny = (Last100Ay.Min() - y_offset)/25;
-                    double maxy = (Last100Ay.Max() - y_offset)/25;
-                    textBox_Miny100.Text = miny.ToString();
-                    textBox_Maxy100.Text = maxy.ToString();
-                    Last100Ay.Clear();
-                }
-                if (Last100Az.Count >= 100)
-                {
-                    double minz = (Last100Az.Min() - z_offset)/25;
-                    double maxz = (Last100Az.Max() - z_offset)/25;
-                    textBox_Maxz100.Text = maxz.ToString();
-                    textBox_Minz100.Text = minz.ToString();
-
-                    Last100Az.Clear();
-                }
-
-                if (Last100Ax.Count >= 50 && Last100Ay.Count >= 50 && Last100Az.Count >= 50)
-                {
-                    double avgx = (Last100Ax.Average() - x_offset)/25;
-                    double avgy = (Last100Ay.Average() - y_offset)/25;
-                    double avgz = (Last100Az.Average() - z_offset)/25;
-
-                    double magnitude = Math.Sqrt(Math.Pow(avgx, 2) + Math.Pow(avgy, 2) + Math.Pow(avgz, 2));
-                    textBox_TotalAcc.Text = magnitude.ToString();
-
-                }
-
-            }
-        }
-
-
-        // Rest of your original methods remain the same...
-        private void stateMachine()
-        {
-            switch (CurrentState)
-            {
-                case State.IDLE:
-                    break;
-
-                case State.START:
-                    if (!stateProcessed)
-                    {
-                        
-                        finalizedGestures.Clear();
-                        detectedGestures.Clear();
-                        stateProcessed = true;
-                    }
-
-                    for (int i = 0; i < gestureBuffer.Count; i++)
-                    {
-                        if ((gestureBuffer[i] > 200) || (gestureBuffer[i] < 45))
-                        {
-                            CurrentState = State.GESTUREDETECTED;
-                            stateProcessed = false;
-                            break;
-                        }
-                    }
-                    gestureBuffer.Clear();
-                    break;
-
-                case State.GESTUREDETECTED:
-                    if (!stateProcessed)
-                    {
-                        textBox_AssessedGesture.Text = "";
-                        MapGesture(gestureBuffer);
-                        gestureBuffer.Clear();
-                        GestureTimeout.Start();
-                        stateProcessed = true;
-                    }
-                    CurrentState = State.WAITFORMOREGESTURES;
-                    stateProcessed = false;
-                    break;
-
-                case State.WAITFORMOREGESTURES:
-                    for (int i = 0; i < gestureBuffer.Count; i++)
-                    {
-                        if ((gestureBuffer[i] > 200) || (gestureBuffer[i] < 45))
-                        {
-                            GestureTimeout.Stop();
-                            GestureTimeout.Start();
-                            CurrentState = State.GESTUREDETECTED;
-                            stateProcessed = false;
-                            break;
-                        }
-                    }
-                    gestureBuffer.Clear();
-
-                    if (!GestureTimeout.Enabled)
-                    {
-                        CurrentState = State.GESTURECOMPLETED;
-                        stateProcessed = false;
-                    }
-                    break;
-
-                case State.GESTURECOMPLETED:
-                    if (!stateProcessed)
-                    {
-                        GestureTimeout.Stop();
-                        identifyGesture();
-                        stateProcessed = true;
-                    }
-                    CurrentState = State.START;
-                    stateProcessed = false;
-                    break;
-            }
-        }
-
-        // Class-level fields
-        private string lastFinalizedGesture = null;
-        private DateTime lastGestureTime = DateTime.MinValue;
-        private readonly TimeSpan gestureCooldown = TimeSpan.FromMilliseconds(500); // adjust as needed
-
-        private void MapGesture(List<int> list)
-        {
-            if (list.Count < 3)
-            {
-                MessageBox.Show("Not enough data to map gesture.");
-                CurrentState = State.START;
                 return;
             }
 
-            string gesture = null;
-
-            if (list[0] > 248 && list[1] < 150 && list[2] < 170)
-                gesture = Gesture.POS_X.ToString();
-            //else if (list[0] < 150 && list[1] > 210 && list[2] < 170)
-            //    gesture = Gesture.POS_Y.ToString();
-            else if (list[0] < 200 && list[1] < 200 && list[2] > 230)
-                gesture = Gesture.POS_Z.ToString();
-            else if (list[0] < 20 && list[1] > 120 && list[2] > 120)
-                gesture = Gesture.NEG_X.ToString();
-            //else if (list[0] < 150 && list[1] < 40 && list[2] > 120)
-            //    gesture = Gesture.NEG_Y.ToString();
-            else if (list[0] < 140 && list[1] < 140 && list[2] < 10)
-                gesture = Gesture.NEG_Z.ToString();
-
-            if (gesture != null)
+            switch (nextDataStream)
             {
-                // Only accept if cooldown has passed OR it's a different gesture
-                if (gesture != lastFinalizedGesture ||
-                    DateTime.Now - lastGestureTime > gestureCooldown)
-                {
-                    finalizedGestures.Enqueue(gesture);
-                    lastFinalizedGesture = gesture;
-                    lastGestureTime = DateTime.Now;
-                }
+                case DataStream.Ax:
+                    rawAx = value;
+                    nextDataStream = DataStream.Ay;
+                    break;
+
+                case DataStream.Ay:
+                    rawAy = value;
+                    nextDataStream = DataStream.Az;
+                    break;
+
+                case DataStream.Az:
+                    rawAz = value;
+                    nextDataStream = DataStream.LEAD;
+                    HandleSample(rawAx, rawAy, rawAz);
+                    break;
             }
         }
 
+        // ------------------------------------------------------------------
+        //  One complete accelerometer sample
+        // ------------------------------------------------------------------
+
+        private void HandleSample(int ax, int ay, int az)
+        {
+            if (!capturing) return;
+
+            sampleCount++;
+            lastAx = ax; lastAy = ay; lastAz = az;
+            haveSample = true;
+
+            // <-- hook your gesture-recording code here (raw ax, ay, az) -->
+
+            UpdateWindowStats(ax, ay, az);
+
+            detector.Feed(ax, ay, az);
+
+            // Sequence timeout, measured in samples.
+            if (finalizedGestures.Count > 0)
+            {
+                samplesSinceGesture++;
+                if (samplesSinceGesture >= SAMPLE_RATE_HZ * SEQUENCE_TIMEOUT_MS / 1000)
+                    identifyGesture();
+            }
+        }
+
+        private void OnDirectionDetected(Dir d)
+        {
+            if (finalizedGestures.Count == 0)
+                textBox_AssessedGesture.Text = "";
+
+            finalizedGestures.Add(DirLabel(d));
+            samplesSinceGesture = 0;
+        }
+
+        // ------------------------------------------------------------------
+        //  Sequence matching
+        // ------------------------------------------------------------------
+
         private void identifyGesture()
         {
-            var gestures = finalizedGestures.ToList();
-
-            if (gestures.SequenceEqual(new[] { "NEG_Z" }))
-                textBox_AssessedGesture.Text = "Free Fall";
-            else if (gestures.SequenceEqual(new[] { "NEG_Z" , "POS_X" }))
-                textBox_AssessedGesture.Text = "Grave Digger";
-            else if (gestures.SequenceEqual(new[] { "POS_Z", "NEG_X", "POS_X" }))
-                textBox_AssessedGesture.Text = "High-Five";
-            else
-                textBox_AssessedGesture.Text = "unknown move";
-
-            detectedGestures.Clear();
+            textBox_AssessedGesture.Text = MatchGesture(finalizedGestures);
             finalizedGestures.Clear();
+            samplesSinceGesture = 0;
+        }
+
+        private string MatchGesture(List<string> observed)
+        {
+            // Collapse consecutive repeats (a double-triggered direction shouldn't break a match).
+            var seq = new List<string>();
+            foreach (string s in observed)
+                if (seq.Count == 0 || seq[seq.Count - 1] != s) seq.Add(s);
+
+            string bestName = null;
+            int bestDist = int.MaxValue;
+            bool tie = false;
+
+            foreach (GesturePattern p in patterns)
+            {
+                // Short patterns must match exactly; 3+ step patterns tolerate one glitch.
+                int allowed = p.Steps.Length >= 3 ? 1 : 0;
+                int d = EditDistance(seq, p.Steps);
+                if (d > allowed) continue;
+
+                if (d < bestDist) { bestDist = d; bestName = p.Name; tie = false; }
+                else if (d == bestDist) { tie = true; }
+            }
+
+            return (bestName == null || tie) ? "unknown move" : bestName;
+        }
+
+        private static int EditDistance(IList<string> a, IList<string> b)
+        {
+            var dp = new int[a.Count + 1, b.Count + 1];
+            for (int i = 0; i <= a.Count; i++) dp[i, 0] = i;
+            for (int j = 0; j <= b.Count; j++) dp[0, j] = j;
+
+            for (int i = 1; i <= a.Count; i++)
+            {
+                for (int j = 1; j <= b.Count; j++)
+                {
+                    int cost = a[i - 1] == b[j - 1] ? 0 : 1;
+                    dp[i, j] = Math.Min(Math.Min(dp[i - 1, j] + 1, dp[i, j - 1] + 1), dp[i - 1, j - 1] + cost);
+                }
+            }
+            return dp[a.Count, b.Count];
+        }
+
+        private static string DirLabel(Dir d)
+        {
+            switch (d)
+            {
+                case Dir.PosX: return "POS_X";
+                case Dir.NegX: return "NEG_X";
+                case Dir.PosY: return "POS_Y";
+                case Dir.NegY: return "NEG_Y";
+                case Dir.PosZ: return "POS_Z";
+                case Dir.NegZ: return "NEG_Z";
+                default: return "NONE";
+            }
+        }
+
+        // ------------------------------------------------------------------
+        //  Display helpers
+        // ------------------------------------------------------------------
+
+        // Uses the detector's gravity estimate: the axis with the largest pull wins.
+        // Labels are kept exactly as in your original code. Note that X and Y are labeled
+        // opposite to Z (a high X reading = "NEG_X is facing up", a high Z reading = "POS_Z is facing up").
+        // If that wasn't intentional, swap the labels below.
+        private string DetermineOrientation()
+        {
+            float gx, gy, gz;
+            if (!detector.TryGetGravity(out gx, out gy, out gz)) return "UNKNOWN";
+
+            float ax = Math.Abs(gx), ay = Math.Abs(gy), az = Math.Abs(gz);
+            if (Math.Max(ax, Math.Max(ay, az)) < 0.6f) return "UNKNOWN";   // tilted or in free fall
+
+            if (ax >= ay && ax >= az) return gx > 0 ? "X+" : "X-";
+            if (ay >= ax && ay >= az) return gy > 0 ? "Y-" : "Y+";
+            return gz > 0 ? "Z+" : "Z-";
+        }
+
+        private void UpdateWindowStats(int ax, int ay, int az)
+        {
+            if (statCount == 0)
+            {
+                minX = maxX = ax; minY = maxY = ay; minZ = maxZ = az;
+                sumX = sumY = sumZ = 0;
+            }
+
+            minX = Math.Min(minX, ax); maxX = Math.Max(maxX, ax);
+            minY = Math.Min(minY, ay); maxY = Math.Max(maxY, ay);
+            minZ = Math.Min(minZ, az); maxZ = Math.Max(maxZ, az);
+            sumX += ax; sumY += ay; sumZ += az;
+
+            if (++statCount < STATS_WINDOW) return;
+
+            textBox_Minx100.Text = ToG(minX);
+            textBox_Maxx100.Text = ToG(maxX);
+            textBox_Miny100.Text = ToG(minY);
+            textBox_Maxy100.Text = ToG(maxY);
+            textBox_Minz100.Text = ToG(minZ);
+            textBox_Maxz100.Text = ToG(maxZ);
+
+            double mx = (sumX / (double)statCount - COUNTS_CENTER) / COUNTS_PER_G;
+            double my = (sumY / (double)statCount - COUNTS_CENTER) / COUNTS_PER_G;
+            double mz = (sumZ / (double)statCount - COUNTS_CENTER) / COUNTS_PER_G;
+            textBox_TotalAcc.Text = Math.Sqrt(mx * mx + my * my + mz * mz).ToString("F2");
+
+            statCount = 0;
+        }
+
+        private static string ToG(double counts)
+        {
+            return ((counts - COUNTS_CENTER) / COUNTS_PER_G).ToString("F2");
+        }
+
+        // ------------------------------------------------------------------
+        //  Reset / shutdown
+        // ------------------------------------------------------------------
+
+        private void ResetRuntimeState()
+        {
+            int discard;
+            while (dataQueue.TryDequeue(out discard)) { }
+
+            nextDataStream = DataStream.LEAD;
+            detector.Reset();
+            finalizedGestures.Clear();
+            samplesSinceGesture = 0;
+            statCount = 0;
+            haveSample = false;
+            sampleCount = 0;
+            rateWatch.Restart();
         }
 
         private void button_reset_Click(object sender, EventArgs e)
         {
-            CurrentState = State.START;
-            textBox_AssessedGesture.Text = "";
+            // Re-learns gravity too, so hold the board still for a moment after pressing this.
+            detector.Reset();
             finalizedGestures.Clear();
+            samplesSinceGesture = 0;
+            textBox_AssessedGesture.Text = "";
         }
-
-        private string DetermineOrientation(int x, int y, int z)
-        {
-            if (x > 150 && y < 130 && z < 130)
-                return "NEG_X is facing up";
-            else if (x < 130 && y > 150 && z < 130)
-                return "NEG_Y is facing up";
-            else if (x < 130 && y < 130 && z > 150)
-                return "POS_Z is facing up";
-            else if (x < 110 && y > 120 && z > 120)
-                return "POS_X is facing up";
-            else if (x > 120 && y < 110 && z > 120)
-                return "POS_Y is facing up";
-            else if (x > 120 && y > 120 && z < 110)
-                return "NEG_Z is facing up";
-            else
-                return "UNKNOWN";
-        }
-
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
+            myTimer.Stop();
+            capturing = false;
+
             try
             {
                 if (serialPort_MSP430.IsOpen)
                 {
-                    e.Cancel = true;
-                    this.Enabled = false;
-                    this.Enabled = true;
-                    e.Cancel = false;
-                    this.Close();
+                    serialPort_MSP430.DataReceived -= serialPort_MSP430_DataReceived;
+                    serialPort_MSP430.Write(new byte[] { (byte)'z' }, 0, 1);
+                    serialPort_MSP430.Close();
                 }
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine("Error closing form: " + ex.Message);
+                Debug.WriteLine("Error closing form: " + ex.Message);
+            }
+        }
+    }
+
+    // ======================================================================
+    //  Direction detection
+    // ======================================================================
+
+    public enum Dir { None, PosX, NegX, PosY, NegY, PosZ, NegZ }
+
+    /// <summary>Diagnostics for one evaluated segment. Use this while tuning.</summary>
+    public class SegmentReport
+    {
+        public Dir Result;
+        public string Reason;
+        public int Samples;
+        public float PeakG;
+        public float SumX, SumY, SumZ;
+
+        public override string ToString()
+        {
+            return string.Format("{0,-5} | {1,-20} | n={2,2} peak={3:F2}g | sum=({4:F2}, {5:F2}, {6:F2}) g*samples",
+                Result, Reason, Samples, PeakG, SumX, SumY, SumZ);
+        }
+    }
+
+    /// <summary>
+    /// Segment-based direction detector. All timing is in SAMPLES, not milliseconds,
+    /// so UI timer jitter and serial batching don't affect it.
+    /// </summary>
+    public class DirectionDetector
+    {
+        // ---- sensor scaling ----
+        public float Center = 127f;
+        public float CountsPerG = 25f;
+
+        // ---- tuning (samples: at 100 Hz, 4 samples = 40 ms) ----
+        public int WarmupSamples = 10;            // samples averaged to learn initial gravity
+        public float GravityAlpha = 0.02f;        // slow gravity tracker (only runs when idle)
+        public float StartG = 0.54f;               // linear accel needed to begin a segment
+        public float EndG = 0.15f;                 // below this counts as "quiet"
+        public int EndQuietSamples = 4;           // consecutive quiet samples that end a segment
+        public int MinSamples = 3;                // segments shorter than this are ignored (min 3)
+        public int MaxSamples = 60;               // segment cap (board was probably re-oriented)
+        public float ReboundGuardG = 0.15f;        // lead axis reversing past this = rebound
+        public float MinImpulse = 0.77f;           // g*samples needed in the first lobe
+        public float DominanceRatio = 2.0f;       // winner must beat runner-up by this factor
+        public int RefractorySamples = 10;        // dead time after every segment
+        public int OppositeSuppressSamples = 40;  // swallow an opposite-direction hit this soon after a gesture
+
+        public event Action<Dir> Detected;
+        public event Action<SegmentReport> SegmentEvaluated;
+
+        private readonly float[] _grav = new float[3];
+        private readonly float[] _warmSum = new float[3];
+        private int _warmCount;
+        private bool _warmupDone;
+
+        private readonly List<float[]> _seg = new List<float[]>();
+        private bool _inSeg;
+        private int _quiet, _refractory, _oppositeTimer;
+        private float _peak;
+        private Dir _last = Dir.None;
+
+        public bool HasGravity { get { return _warmupDone; } }
+
+        /// <summary>Current gravity estimate in g (center-subtracted). False during warmup.</summary>
+        public bool TryGetGravity(out float x, out float y, out float z)
+        {
+            x = _grav[0]; y = _grav[1]; z = _grav[2];
+            return _warmupDone;
+        }
+
+        /// <summary>Forget everything and re-learn gravity. Keep the board still for WarmupSamples samples.</summary>
+        public void Reset()
+        {
+            _warmupDone = false;
+            _warmCount = 0;
+            Array.Clear(_warmSum, 0, 3);
+            Array.Clear(_grav, 0, 3);
+            _seg.Clear();
+            _inSeg = false;
+            _quiet = _refractory = _oppositeTimer = 0;
+            _peak = 0f;
+            _last = Dir.None;
+        }
+
+        public void Feed(int rawX, int rawY, int rawZ)
+        {
+            float gx = (rawX - Center) / CountsPerG;
+            float gy = (rawY - Center) / CountsPerG;
+            float gz = (rawZ - Center) / 50;
+
+            // Learn initial gravity from a short average instead of trusting one sample.
+            if (!_warmupDone)
+            {
+                _warmSum[0] += gx; _warmSum[1] += gy; _warmSum[2] += gz;
+                _warmCount++;
+                if (_warmCount >= Math.Max(1, WarmupSamples))
+                {
+                    for (int i = 0; i < 3; i++) _grav[i] = _warmSum[i] / _warmCount;
+                    _warmupDone = true;
+                }
+                return;
+            }
+
+            float lx = gx - _grav[0];
+            float ly = gy - _grav[1];
+            float lz = gz - _grav[2];
+            float mag = (float)Math.Sqrt(lx * lx + ly * ly + lz * lz);
+
+            if (_refractory > 0) _refractory--;
+            if (_oppositeTimer > 0) _oppositeTimer--;
+
+            if (!_inSeg)
+            {
+                if (_refractory == 0 && mag > StartG)
+                {
+                    _inSeg = true;
+                    _quiet = 0;
+                    _peak = mag;
+                    _seg.Clear();
+                    _seg.Add(new[] { lx, ly, lz });       // keep the trigger sample
+                }
+                else if (mag < StartG)
+                {
+                    TrackGravity(gx, gy, gz);             // only learn gravity when idle and calm
+                }
+                return;
+            }
+
+            _seg.Add(new[] { lx, ly, lz });
+            if (mag > _peak) _peak = mag;
+            _quiet = mag < EndG ? _quiet + 1 : 0;
+
+            if (_quiet >= EndQuietSamples)
+            {
+                Finish(null);
+            }
+            else if (_seg.Count >= MaxSamples)
+            {
+                // Never settled: board probably ended in a new orientation.
+                // Classify what we have (only the first lobe matters) and re-learn gravity from now.
+                Finish(new[] { gx, gy, gz });
+            }
+        }
+
+        private void TrackGravity(float gx, float gy, float gz)
+        {
+            _grav[0] += GravityAlpha * (gx - _grav[0]);
+            _grav[1] += GravityAlpha * (gy - _grav[1]);
+            _grav[2] += GravityAlpha * (gz - _grav[2]);
+        }
+
+        private void Finish(float[] relearnG)
+        {
+            _inSeg = false;
+            _refractory = RefractorySamples;
+
+            SegmentReport rep = Classify();
+
+            // Re-seed gravity so a new resting orientation doesn't look like motion.
+            if (relearnG != null)
+            {
+                for (int a = 0; a < 3; a++) _grav[a] = relearnG[a];
+            }
+            else
+            {
+                int n = Math.Min(EndQuietSamples, _seg.Count);
+                if (n > 0)
+                {
+                    for (int a = 0; a < 3; a++)
+                    {
+                        float m = 0f;
+                        for (int i = _seg.Count - n; i < _seg.Count; i++) m += _seg[i][a];
+                        _grav[a] += m / n;
+                    }
+                }
+            }
+
+            // Swallow the deceleration pulse that can follow a real gesture.
+            if (rep.Result != Dir.None && _oppositeTimer > 0 && rep.Result == Opposite(_last))
+            {
+                rep.Result = Dir.None;
+                rep.Reason = "suppressed (rebound)";
+            }
+
+            var handler = SegmentEvaluated;
+            if (handler != null) handler(rep);
+
+            if (rep.Result == Dir.None) return;
+
+            _last = rep.Result;
+            _oppositeTimer = OppositeSuppressSamples;
+            var det = Detected;
+            if (det != null) det(rep.Result);
+        }
+
+        private SegmentReport Classify()
+        {
+            var rep = new SegmentReport { Result = Dir.None, Samples = _seg.Count, PeakG = _peak };
+
+            if (_seg.Count < Math.Max(3, MinSamples))
+            {
+                rep.Reason = "too short";
+                return rep;
+            }
+
+            // Integrate only the first lobe (the acceleration phase); stop when the lead axis reverses.
+            var sum = new float[3];
+            int lead = -1;
+            for (int i = 0; i < _seg.Count; i++)
+            {
+                float[] s = _seg[i];
+                if (lead >= 0 && s[lead] * sum[lead] < 0 && Math.Abs(s[lead]) > ReboundGuardG)
+                    break;
+                for (int a = 0; a < 3; a++) sum[a] += s[a];
+                if (i == 2) lead = ArgMaxAbs(sum);        // lock lead axis after 3 samples
+            }
+
+            rep.SumX = sum[0]; rep.SumY = sum[1]; rep.SumZ = sum[2];
+
+            int best = ArgMaxAbs(sum);
+            float top = Math.Abs(sum[best]);
+            float second = 0f;
+            for (int a = 0; a < 3; a++)
+                if (a != best) second = Math.Max(second, Math.Abs(sum[a]));
+
+            if (top < MinImpulse) { rep.Reason = "too weak"; return rep; }
+            if (top < DominanceRatio * second) { rep.Reason = "ambiguous axis"; return rep; }
+
+            bool pos = sum[best] > 0;
+            rep.Result = best == 0 ? (pos ? Dir.PosX : Dir.NegX)
+                       : best == 1 ? (pos ? Dir.PosY : Dir.NegY)
+                                   : (pos ? Dir.PosZ : Dir.NegZ);
+            rep.Reason = "ok";
+            return rep;
+        }
+
+        private static int ArgMaxAbs(float[] v)
+        {
+            int b = 0;
+            for (int i = 1; i < 3; i++)
+                if (Math.Abs(v[i]) > Math.Abs(v[b])) b = i;
+            return b;
+        }
+
+        private static Dir Opposite(Dir d)
+        {
+            switch (d)
+            {
+                case Dir.PosX: return Dir.NegX;
+                case Dir.NegX: return Dir.PosX;
+                case Dir.PosY: return Dir.NegY;
+                case Dir.NegY: return Dir.PosY;
+                case Dir.PosZ: return Dir.NegZ;
+                case Dir.NegZ: return Dir.PosZ;
+                default: return Dir.None;
             }
         }
     }

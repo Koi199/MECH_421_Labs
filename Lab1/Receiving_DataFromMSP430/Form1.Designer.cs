@@ -63,6 +63,7 @@
             this.tableLayoutPanel1.Controls.Add(this.textBox_SerialBytestoRead, 1, 2);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
+            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 8;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 6.301824F));
@@ -73,7 +74,7 @@
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 1.658375F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 7.131011F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 61.19403F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(482, 603);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(643, 742);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
             // textBox_Data
@@ -82,10 +83,11 @@
             this.tableLayoutPanel1.SetColumnSpan(this.textBox_Data, 2);
             this.textBox_Data.Dock = System.Windows.Forms.DockStyle.Fill;
             this.textBox_Data.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox_Data.Location = new System.Drawing.Point(3, 236);
+            this.textBox_Data.Location = new System.Drawing.Point(4, 286);
+            this.textBox_Data.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.textBox_Data.Multiline = true;
             this.textBox_Data.Name = "textBox_Data";
-            this.textBox_Data.Size = new System.Drawing.Size(476, 364);
+            this.textBox_Data.Size = new System.Drawing.Size(635, 452);
             this.textBox_Data.TabIndex = 21;
             // 
             // label_SerialDataStream
@@ -93,9 +95,10 @@
             this.label_SerialDataStream.AutoSize = true;
             this.label_SerialDataStream.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label_SerialDataStream.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label_SerialDataStream.Location = new System.Drawing.Point(3, 190);
+            this.label_SerialDataStream.Location = new System.Drawing.Point(4, 230);
+            this.label_SerialDataStream.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label_SerialDataStream.Name = "label_SerialDataStream";
-            this.label_SerialDataStream.Size = new System.Drawing.Size(175, 43);
+            this.label_SerialDataStream.Size = new System.Drawing.Size(234, 52);
             this.label_SerialDataStream.TabIndex = 16;
             this.label_SerialDataStream.Text = "Serial Data Stream:";
             this.label_SerialDataStream.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -105,10 +108,11 @@
             this.ItemsInQueue.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.ItemsInQueue.Dock = System.Windows.Forms.DockStyle.Fill;
             this.ItemsInQueue.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ItemsInQueue.Location = new System.Drawing.Point(184, 140);
+            this.ItemsInQueue.Location = new System.Drawing.Point(246, 170);
+            this.ItemsInQueue.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.ItemsInQueue.Multiline = true;
             this.ItemsInQueue.Name = "ItemsInQueue";
-            this.ItemsInQueue.Size = new System.Drawing.Size(295, 37);
+            this.ItemsInQueue.Size = new System.Drawing.Size(393, 44);
             this.ItemsInQueue.TabIndex = 12;
             // 
             // textBox_bitRate
@@ -116,10 +120,11 @@
             this.textBox_bitRate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.textBox_bitRate.Dock = System.Windows.Forms.DockStyle.Fill;
             this.textBox_bitRate.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox_bitRate.Location = new System.Drawing.Point(184, 97);
+            this.textBox_bitRate.Location = new System.Drawing.Point(246, 118);
+            this.textBox_bitRate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.textBox_bitRate.Multiline = true;
             this.textBox_bitRate.Name = "textBox_bitRate";
-            this.textBox_bitRate.Size = new System.Drawing.Size(295, 37);
+            this.textBox_bitRate.Size = new System.Drawing.Size(393, 44);
             this.textBox_bitRate.TabIndex = 11;
             // 
             // label_ItemsInQueue
@@ -127,9 +132,10 @@
             this.label_ItemsInQueue.AutoSize = true;
             this.label_ItemsInQueue.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label_ItemsInQueue.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label_ItemsInQueue.Location = new System.Drawing.Point(3, 137);
+            this.label_ItemsInQueue.Location = new System.Drawing.Point(4, 166);
+            this.label_ItemsInQueue.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label_ItemsInQueue.Name = "label_ItemsInQueue";
-            this.label_ItemsInQueue.Size = new System.Drawing.Size(175, 43);
+            this.label_ItemsInQueue.Size = new System.Drawing.Size(234, 52);
             this.label_ItemsInQueue.TabIndex = 8;
             this.label_ItemsInQueue.Text = "Items In Queue";
             this.label_ItemsInQueue.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -139,9 +145,10 @@
             this.label_TempStringLength.AutoSize = true;
             this.label_TempStringLength.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label_TempStringLength.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label_TempStringLength.Location = new System.Drawing.Point(3, 94);
+            this.label_TempStringLength.Location = new System.Drawing.Point(4, 114);
+            this.label_TempStringLength.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label_TempStringLength.Name = "label_TempStringLength";
-            this.label_TempStringLength.Size = new System.Drawing.Size(175, 43);
+            this.label_TempStringLength.Size = new System.Drawing.Size(234, 52);
             this.label_TempStringLength.TabIndex = 6;
             this.label_TempStringLength.Text = "Bit Rate:";
             this.label_TempStringLength.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -151,9 +158,10 @@
             this.label1.AutoSize = true;
             this.label1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(3, 38);
+            this.label1.Location = new System.Drawing.Point(4, 46);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(175, 11);
+            this.label1.Size = new System.Drawing.Size(234, 13);
             this.label1.TabIndex = 3;
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -162,9 +170,10 @@
             this.comboBoxCOMPorts.Dock = System.Windows.Forms.DockStyle.Fill;
             this.comboBoxCOMPorts.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.comboBoxCOMPorts.FormattingEnabled = true;
-            this.comboBoxCOMPorts.Location = new System.Drawing.Point(3, 3);
+            this.comboBoxCOMPorts.Location = new System.Drawing.Point(4, 4);
+            this.comboBoxCOMPorts.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.comboBoxCOMPorts.Name = "comboBoxCOMPorts";
-            this.comboBoxCOMPorts.Size = new System.Drawing.Size(140, 24);
+            this.comboBoxCOMPorts.Size = new System.Drawing.Size(234, 28);
             this.comboBoxCOMPorts.TabIndex = 0;
             this.comboBoxCOMPorts.SelectedIndexChanged += new System.EventHandler(this.comboBoxCOMPorts_SelectedIndexChanged);
             // 
@@ -172,9 +181,10 @@
             // 
             this.buttonConnectSerial.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonConnectSerial.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonConnectSerial.Location = new System.Drawing.Point(184, 3);
+            this.buttonConnectSerial.Location = new System.Drawing.Point(246, 4);
+            this.buttonConnectSerial.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonConnectSerial.Name = "buttonConnectSerial";
-            this.buttonConnectSerial.Size = new System.Drawing.Size(295, 32);
+            this.buttonConnectSerial.Size = new System.Drawing.Size(393, 38);
             this.buttonConnectSerial.TabIndex = 1;
             this.buttonConnectSerial.Text = "Connect Serial";
             this.buttonConnectSerial.UseVisualStyleBackColor = true;
@@ -185,9 +195,10 @@
             this.label_SerialBytesToRead.AutoSize = true;
             this.label_SerialBytesToRead.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label_SerialBytesToRead.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label_SerialBytesToRead.Location = new System.Drawing.Point(3, 49);
+            this.label_SerialBytesToRead.Location = new System.Drawing.Point(4, 59);
+            this.label_SerialBytesToRead.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label_SerialBytesToRead.Name = "label_SerialBytesToRead";
-            this.label_SerialBytesToRead.Size = new System.Drawing.Size(175, 45);
+            this.label_SerialBytesToRead.Size = new System.Drawing.Size(234, 55);
             this.label_SerialBytesToRead.TabIndex = 2;
             this.label_SerialBytesToRead.Text = "Serial Bytes to Read";
             this.label_SerialBytesToRead.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -197,10 +208,11 @@
             this.textBox_SerialBytestoRead.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.textBox_SerialBytestoRead.Dock = System.Windows.Forms.DockStyle.Fill;
             this.textBox_SerialBytestoRead.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox_SerialBytestoRead.Location = new System.Drawing.Point(184, 52);
+            this.textBox_SerialBytestoRead.Location = new System.Drawing.Point(246, 63);
+            this.textBox_SerialBytestoRead.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.textBox_SerialBytestoRead.Multiline = true;
             this.textBox_SerialBytestoRead.Name = "textBox_SerialBytestoRead";
-            this.textBox_SerialBytestoRead.Size = new System.Drawing.Size(295, 39);
+            this.textBox_SerialBytestoRead.Size = new System.Drawing.Size(393, 47);
             this.textBox_SerialBytestoRead.TabIndex = 9;
             // 
             // serialPort_MSP430
@@ -211,10 +223,11 @@
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(482, 603);
+            this.ClientSize = new System.Drawing.Size(643, 742);
             this.Controls.Add(this.tableLayoutPanel1);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Form1";
             this.Text = "Form1";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);

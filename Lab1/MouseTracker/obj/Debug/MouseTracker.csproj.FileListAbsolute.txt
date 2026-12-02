@@ -9,3 +9,14 @@ C:\Users\kylea\Repos\MECH_421_Labs\Lab1\MouseTracker\obj\Debug\MouseTracker.cspr
 C:\Users\kylea\Repos\MECH_421_Labs\Lab1\MouseTracker\obj\Debug\MouseTracker.exe
 C:\Users\kylea\Repos\MECH_421_Labs\Lab1\MouseTracker\obj\Debug\MouseTracker.pdb
 C:\Users\kylea\Repos\MECH_421_Labs\Lab1\MouseTracker\obj\Debug\MouseTracker.exe.config
+C:\Repos\MECH_421_Labs\Lab1\MouseTracker\bin\Debug\MouseTracker.exe.config
+C:\Repos\MECH_421_Labs\Lab1\MouseTracker\bin\Debug\MouseTracker.exe
+C:\Repos\MECH_421_Labs\Lab1\MouseTracker\bin\Debug\MouseTracker.pdb
+C:\Repos\MECH_421_Labs\Lab1\MouseTracker\obj\Debug\MouseTracker.csproj.AssemblyReference.cache
+C:\Repos\MECH_421_Labs\Lab1\MouseTracker\obj\Debug\MouseTracker.exe.config
+C:\Repos\MECH_421_Labs\Lab1\MouseTracker\obj\Debug\MouseTracker.Form1.resources
+C:\Repos\MECH_421_Labs\Lab1\MouseTracker\obj\Debug\MouseTracker.Properties.Resources.resources
+C:\Repos\MECH_421_Labs\Lab1\MouseTracker\obj\Debug\MouseTracker.csproj.GenerateResource.cache
+C:\Repos\MECH_421_Labs\Lab1\MouseTracker\obj\Debug\MouseTracker.csproj.CoreCompileInputs.cache
+C:\Repos\MECH_421_Labs\Lab1\MouseTracker\obj\Debug\MouseTracker.exe
+C:\Repos\MECH_421_Labs\Lab1\MouseTracker\obj\Debug\MouseTracker.pdb

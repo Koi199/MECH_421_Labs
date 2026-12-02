@@ -141,7 +141,7 @@ namespace FuelCell
 
         // Accelerometer configuration properties
         public bool UseAccelerometer { get; set; } = true;
-        public string AccelerometerPort { get; set; } = "COM7";
+        public string AccelerometerPort { get; set; } = "COM9";
         public float AccelerometerDeadZone { get; set; } = 0.1f;
 
         /// <summary>

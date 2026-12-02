@@ -11,3 +11,16 @@ C:\Users\kylea\Repos\MECH_421_Labs\FuelCell\FuelCell.Core\obj\Debug\net8.0\FuelC
 C:\Users\kylea\Repos\MECH_421_Labs\FuelCell\FuelCell.Core\obj\Debug\net8.0\refint\FuelCell.Core.dll
 C:\Users\kylea\Repos\MECH_421_Labs\FuelCell\FuelCell.Core\obj\Debug\net8.0\FuelCell.Core.pdb
 C:\Users\kylea\Repos\MECH_421_Labs\FuelCell\FuelCell.Core\obj\Debug\net8.0\ref\FuelCell.Core.dll
+C:\Repos\MECH_421_Labs\FlowerRun\FuelCell.Core\bin\Debug\net8.0\FuelCell.Core.deps.json
+C:\Repos\MECH_421_Labs\FlowerRun\FuelCell.Core\bin\Debug\net8.0\FuelCell.Core.dll
+C:\Repos\MECH_421_Labs\FlowerRun\FuelCell.Core\bin\Debug\net8.0\FuelCell.Core.pdb
+C:\Repos\MECH_421_Labs\FlowerRun\FuelCell.Core\obj\Debug\net8.0\FuelCell.Core.csproj.AssemblyReference.cache
+C:\Repos\MECH_421_Labs\FlowerRun\FuelCell.Core\obj\Debug\net8.0\FuelCell.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Repos\MECH_421_Labs\FlowerRun\FuelCell.Core\obj\Debug\net8.0\FuelCell.Core.AssemblyInfoInputs.cache
+C:\Repos\MECH_421_Labs\FlowerRun\FuelCell.Core\obj\Debug\net8.0\FuelCell.Core.AssemblyInfo.cs
+C:\Repos\MECH_421_Labs\FlowerRun\FuelCell.Core\obj\Debug\net8.0\FuelCell.Core.csproj.CoreCompileInputs.cache
+C:\Repos\MECH_421_Labs\FlowerRun\FuelCell.Core\obj\Debug\net8.0\FuelCell.Core.sourcelink.json
+C:\Repos\MECH_421_Labs\FlowerRun\FuelCell.Core\obj\Debug\net8.0\FuelCell.Core.dll
+C:\Repos\MECH_421_Labs\FlowerRun\FuelCell.Core\obj\Debug\net8.0\refint\FuelCell.Core.dll
+C:\Repos\MECH_421_Labs\FlowerRun\FuelCell.Core\obj\Debug\net8.0\FuelCell.Core.pdb
+C:\Repos\MECH_421_Labs\FlowerRun\FuelCell.Core\obj\Debug\net8.0\ref\FuelCell.Core.dll

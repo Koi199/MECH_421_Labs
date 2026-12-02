@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Diagnostics;
 
 namespace FuelCell
 {
@@ -145,8 +146,8 @@ namespace FuelCell
         private float _currentTurn = 0f;
 
         // Config
-        public string PortName { get; set; } = "COM7";
-        public int BaudRate { get; set; } = 9600;
+        public string PortName { get; set; } = "COM9";
+        public int BaudRate { get; set; } = 115200;
         public float FlatZone { get; set; } = 5.0f;
 
         public bool IsConnected => _serialPort?.IsOpen == true;
@@ -166,6 +167,7 @@ namespace FuelCell
 
                 // Send start command (from your working code)
                 byte[] startCommand = System.Text.Encoding.Unicode.GetBytes("a");
+                Debug.WriteLine($"Sending start command: {BitConverter.ToString(startCommand)}");
                 _serialPort.Write(startCommand, 0, 1);
 
 

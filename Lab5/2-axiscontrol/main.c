@@ -155,10 +155,10 @@ void processMessagePacket(Packet *packet)
     UART_transmitByte(0x01);
 
     // --- Reset fields (optional cleanup) ---
-    packet->xpos  = 0;
-    packet->ypos  = 0;
+    packet->xpos = 0;
+    packet->ypos = 0;
     packet->speed = 0;
-    packet->dir   = 0;
+    packet->dir = 0;
     TA1CCR2 = 0;
     STEPPER_A1 = 0;
     STEPPER_A2 = 0;
